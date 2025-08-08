@@ -1,0 +1,266 @@
+
+    <!DOCTYPE html>
+    <html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Dönüştürülmüş Word Belgesi</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', sans-serif;
+                background: #f7f7f7;
+                color: #333;
+                padding: 30px;
+                line-height: 1.6;
+            }
+            h1, h2, h3 {
+                color: #7f1f27;
+            }
+            p, li {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            ul {
+                padding-left: 20px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+            th, td {
+                border: 1px solid #ccc;
+                padding: 10px;
+                text-align: left;
+            }
+            img {
+                margin-top: 10px;
+                margin-bottom: 20px;
+                max-width: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <p><strong>KAPADOKYA ÜNİVERSİTESİ</strong></p>
+<p><strong>MOBİL UYGULAMASI </strong><strong>YAPIMI İŞİ</strong><strong> </strong><strong>TEKNİK ŞARTNAMESİ</strong></p>
+<p></p>
+<p><strong>İŞİN KONUSU </strong></p>
+<p><strong>MADDE 1:</strong></p>
+<p></p>
+<p>Bu teknik şartname, Kapadokya Üniversitesi bünyesinde eğitim alan öğrencilerin, akademik ve idari personelin, mezunların ve velilerin, kurumun mevcut "hazır servisleri" (Öğrenci Bilgi Sistemi, Öğrenme Yönetim Sistemi vb.) tarafından sunulan verilere, hizmetlere ve etkileşim kanallarına mobil cihazlar üzerinden kolayca erişimini sağlayacak bir mobil uygulamanın geliştirilmesi ve bu servislerin API'leri üzerinden entegrasyonu hizmet alımına ilişkin teknik gereksinimleri tanımlamaktadır. Projenin temel amacı, mevcut dijital altyapıdan maksimum faydayı sağlayarak, kurumun tüm paydaşları için merkezi bir mobil erişim noktası oluşturmak, bilgi akışını iyileştirmek ve kullanıcı etkileşimini artırmaktır. Uygulama, Flutter teknolojisi kullanılarak hem Android hem de iOS platformlarında çalışacak şekilde tek bir kod tabanı üzerinden geliştirilecektir.</p>
+<p></p>
+<p><strong>TANIMLAR</strong> </p>
+<p><strong>MADDE 2:</strong></p>
+<p>Bu Şartnamede;</p>
+<p>Kapadokya Üniversitesi: Üniversite</p>
+<p>Üzerine ihale yapılan ve sözleşmeyi imzalayacak kişi: Yüklenici olarak anılacaktır.</p>
+<p></p>
+<p><strong>AMAÇ</strong></p>
+<p><strong>MADDE 3:</strong></p>
+<p>Geliştirilecek mobil uygulama, mevcut hazır servislerden alınacak verilere ve bu servislerin sunduğu fonksiyonlara dayalı olarak aşağıdaki temel kullanıcı tiplerini ve modülleri/özellikleri içerecektir:</p>
+<p>Kullanıcı Tipleri:</p>
+<ul>
+<li>Öğrenci</li>
+<li>Öğretim Elemanı</li>
+<li>Mezun</li>
+<li>Veli</li>
+<li>İdari Personel</li>
+<li>Ziyaretçi</li>
+</ul>
+<p><strong>GENEL GEREKSİNİMLER</strong></p>
+<p><strong>MADDE 4. </strong></p>
+<ul>
+<li>Hazır servislerden gelen verilere göre belirlenen rol bazlı erişim kontrolü ve kişiselleştirilmiş içerik sunumu.</li>
+<li>Kurumsal duyuru ve bildirim altyapısı (Push Notification) (Gerekirse mevcut servisler veya minimal backend üzerinden).</li>
+<li>Hazır sistemlerden senkronize edilen Akademik Takvim, sınav ve etkinlik hatırlatıcıları.</li>
+<li>Web tabanlı Yönetim Paneli (Uygulama-spesifik içerikleri ve kullanıcı yönetimini desteklemek üzere, mevcut servislerin kapsamına göre minimal backend ihtiyacı doğabilir).</li>
+<li>Mevcut kurumsal yazılımlardan (OBS, LMS vb.) çekilen verilere dayalı bilgi görüntüleme (ders programı, notlar, devamsızlık, devamsızlık, yemekhane bakiyesi vb.).</li>
+<li>Hazır servislerden alınan veriler için çevrimdışı (Offline) kullanım desteği sunan önbellekleme yapısı.</li>
+<li>Mevcut Mezun Bilgi Sistemi API'leri üzerinden Mezun modülü ve kariyer takibi.</li>
+<li>Kullanıcılardan geri bildirim alma ve destek talepleri oluşturma modülü (Bu modül için minimal bir backend gerekebilir).</li>
+</ul>
+<p></p>
+<p></p>
+<p><strong>TEKNİK</strong><strong> GEREKSİNİMLER</strong></p>
+<p><strong>MADDE 5.</strong></p>
+<h2>Genel Mimari ve Yaklaşım</h2>
+<ul>
+<li>Uygulama, Flutter SDK kullanılarak <strong>tek kod tabanı</strong> üzerinden Android ve iOS platformları için geliştirilecektir.</li>
+<li>Mevcut "hazır servislerin" API'lerini tüketmeye odaklanan, <strong>Servis Odaklı (Service-</strong><strong>Oriented</strong><strong>)</strong> veya <strong>Mikroservis</strong><strong> (</strong><strong>Microservice</strong><strong>)</strong> mimarisi prensiplerine uygun bir yaklaşımla mobil uygulama ve gerekli olabilecek minimal backend/API proxy katmanı tasarlanacaktır.</li>
+<li>Mobil uygulama ile hazır servisler arasındaki iletişim, ilgili servislerin sunduğu API formatlarına göre gerçekleştirilecektir (öncelikli olarak RESTful API).</li>
+<li>Mobil Uygulama (Fronted)</li>
+<li>Kullanıcı arayüzü (UI) ve deneyimi (UX) Material Design 3 standartlarına uygun olarak geliştirilecektir.</li>
+<li>Performanslı ve akıcı bir kullanıcı deneyimi, hazır servislerden alınan verilerin hızlı ve etkili bir şekilde sunulması sağlanacaktır.</li>
+<li>Cihaz özelliklerine (ekran boyutu, çözünürlük) uyumlu, responsive tasarım uygulanacaktır.</li>
+<li>Hazır servislerden alınan ve sık erişilen veriler için yerel depolama veya veritabanı (örn: SQLite, Hive) kullanılarak çevrimdışı erişim ve önbellekleme mekanizmaları kurulacaktır.</li>
+<li>Anlık bildirimler için Firebase Cloud Messaging (FCM) veya eşdeğer bir sistem, hazır servislerin veya gerekli ise minimal backend katmanının entegre edeceği şekilde kullanılacaktır.</li>
+</ul>
+<h2>Servis Entegrasyonu ve API Kullanımı</h2>
+<ul>
+<li>Uygulamanın temel işlevi, kurumun mevcut yazılımları (OBS, LMS, Yemekhane, Takvim sistemleri vb.) tarafından sağlanan API'leri (öncelikli olarak RESTful) kullanarak veri alışverişi yapmaktır.</li>
+<li>Yüklenici, entegre edilecek hazır servislerin API dokümantasyonlarını analiz ederek en verimli ve güvenli entegrasyon yöntemlerini belirleyecektir.</li>
+<li>API çağrıları verimli yönetilecek, gerekli durumlarda veri dönüşümleri (mapping) yapılacaktır.</li>
+<li>API hataları ve bağlantı sorunları kullanıcıya anlaşılır şekilde bildirilecektir.</li>
+</ul>
+<h2>Yönetim Paneli (Minimal Backend İhtiyacı)</h2>
+<ul>
+<li>Uygulama-spesifik içeriğin (örn: anlık duyurular, statik menüler, geri bildirim yönetimi) ve kullanıcıların merkezi yönetimi için web tabanlı bir Yönetim Paneli sağlanacaktır.</li>
+<li>Eğer mevcut "hazır servisler" Yönetim Paneli'nin tüm ihtiyaçlarını karşılamıyorsa (örn: uygulama-spesifik duyuru ekleme, geri bildirimleri saklama), bu fonksiyonları yerine getirecek minimal bir backend katmanı geliştirilebilir. Bu katman, şartnamede belirtilen backend teknolojilerinden (PHP+MySQL veya Node.js+PostgreSQL) biri kullanılarak oluşturulabilir. Bu minimal backend sadece uygulama-spesifik verileri ve işlevleri yönetecek olup, temel kurumsal veriler hazır servislerden çekilecektir.</li>
+<li>Yönetim Paneli, modern ve kullanıcı dostu bir arayüze sahip olacaktır.</li>
+</ul>
+<h2>Kod Kalitesi ve Standartları:</h2>
+<ul>
+<li>Geliştirme sürecinde <strong>Null</strong><strong> </strong><strong>Safety</strong> prensiplerine tam uyum sağlanacaktır. Kullanıcı dostu olmalıdır, fare veya klavye ile kolayca gezilebilir olmalıdır.</li>
+<li>Kodlama standartları (linter kuralları, isimlendirme kuralları vb.) belirlenecek ve tüm ekip tarafından uygulanacaktır.</li>
+<li>Kod, anlaşılır, bakımı kolay ve yeniden kullanılabilir bileşenlerden oluşacaktır. API entegrasyon kodları izole edilecek ve kolayca yönetilebilir olacaktır.</li>
+<li>Versiyon kontrol sistemi olarak <strong>Git</strong> kullanılacak ve kod repository'sine erişim kurum ile paylaşılacaktır.</li>
+<li>Temel Unit Test, Widget Test ve özellikle <strong>API Entegrasyon Test</strong> senaryoları geliştirilecektir.</li>
+</ul>
+<h2>Entegrasyonlar</h2>
+<h2>Öğrenci Bilgi Sistemi (OBS) API'leri</h2>
+<h2>Öğrenme Yönetim Sistemi (LMS) API'leri</h2>
+<h2>Yemekhane Sistemi API'leri</h2>
+<h2>Kurumsal Takvim / Etkinlik Yönetim Sistemi API'leri</h2>
+<h2>[Kuruma Özel Diğer Sistemler - Örn: Kütüphane Sistemi API'si]</h2>
+<h2>Bu entegrasyonlar ile öğrencilerin not, devamsızlık, ders programı, sınav bilgileri, yemekhane bakiyesi gibi kişisel akademik ve idari bilgilerini uygulama üzerinden görüntülemesi sağlanacaktır. Entegrasyon detayları (API dokümanları, erişim bilgileri) yükleniciye kurum tarafından sağlanacaktır.</h2>
+<p><strong>GÜVENLİK GEREKSİNİMLERİ</strong></p>
+<p><strong>MADDE 6.</strong></p>
+<h2>Güvenlik Testi Kapsamı</h2>
+<ul>
+<li>Güvenlik, projenin en hassas noktalarından biridir. Mevcut servislerin güvenlik protokollerine uyumun yanı sıra aşağıdaki gereksinimlere tam uyum sağlanacaktır:</li>
+<li><strong>KVKK ve İlgili Yasal Düzenlemeler:</strong> Kişisel verilerin korunması kanunu ve ilgili tüm yasal düzenlemelere tam uyumlu geliştirme yapılacaktır. Hazır servislerden alınan verilerin mobil uygulamada işlenmesi, saklanması (önbellekleme) ve erişim süreçleri bu kapsamda tasarlanacaktır.</li>
+<li><strong>Kimlik Doğrulama ve Yetkilendirme:</strong> Kullanıcı kimlik doğrulama ve yetkilendirme süreçleri, entegre olunan hazır servislerin sağladığı yöntemlerle (örn: OAuth 2.0, belirli API anahtarları vb.) uyumlu çalışacaktır. Uygulama içi rol bazlı erişim, hazır servislerden alınan kullanıcı rollerine göre yönetilecektir. Gerekirse minimal backend katmanı üzerinden güvenli kimlik doğrulama proxy'si kurulabilir.</li>
+<li><strong>Veri İletimi:</strong> Mobil uygulama ile servis API'leri arasındaki tüm veri iletişimi <strong>HTTPS</strong> üzerinden şifrelenmiş olarak yapılacaktır.</li>
+<li><strong>Güvenlik Açıkları:</strong> Geliştirme süresince ve teslimat öncesinde <strong>OWASP</strong> (Open Web Application Security Project) standartlarına uygun güvenlik testleri yapılacak ve olası zafiyetler giderilecektir. API tüketimi sırasında güvenlik best practices uygulanacaktır.</li>
+<li><strong>Loglama ve İzleme:</strong> Uygulama içi hatalar, API iletişim logları ve güvenlik olayları için kapsamlı bir loglama altyapısı kurulacaktır. Bu loglar izlenebilir ve raporlanabilir olacaktır.</li>
+<li><strong>Veri Güvenliği:</strong> Uygulama içinde (özellikle önbellekte) saklanan hassas verilerin güvenliği sağlanacaktır.</li>
+<li>Tüm kullanıcı giriş noktaları ve kritik bileşenler saldırılara karşı analiz edilmelidir.</li>
+<li>Testler, canlı ortamda minimum etki yaratacak şekilde yapılmalı, üretim ortamına zarar vermemelidir.</li>
+</ul>
+<p></p>
+<h2>ÇOK DİLLİ DESTEK</h2>
+<h2>MADDE 7.</h2>
+<ul>
+<li>Uygulama arayüzü ve yönetim panelindeki uygulama-spesifik içerik <strong>en az Türkçe ve İngilizce</strong> dillerini destekleyecektir. Hazır servislerden gelen verilerin dil desteği, ilgili servisin sunduğu imkanlara bağlı olacaktır.</li>
+<li>Yönetim Paneli üzerinden uygulama-spesifik dinamik içeriklerin (duyurular vb.) çok dilli olarak yönetimi sağlanacaktır.</li>
+<li>Uygulama başlangıçta cihazın dilini varsayılan olarak alacak, ancak kullanıcı uygulama içindeki bir ayardan dil değiştirebilecektir.</li>
+<li>Çeviri dosyaları yönetilebilir ve güncellenebilir bir yapıda (örn: JSON, ARB formatları) olacaktır.</li>
+<li>Yeni dillerin uygulamaya kolayca entegre edilebileceği esnek bir altyapı kurulacaktır.</li>
+</ul>
+<p></p>
+<h2>TESLİMATLAR ve DOKÜMANTASYON </h2>
+<h2>MADDE 8.</h2>
+<ul>
+<li>Proje sonunda yüklenici tarafından aşağıdaki teslimatlar eksiksiz olarak yapılacaktır. Bu teslimatların eksiksizliği, projenin ileride başka ekipler tarafından sürdürülebilirliği için hayati önem taşır:</li>
+<li><strong>Kaynak Kodlar:</strong> Mobil uygulama (Flutter) ve gerekli ise Yönetim Paneli ve minimal backend katmanı için geliştirilen tüm kaynak kodların tamamı <strong>açık kaynak</strong> olarak teslim edilecektir. Kod mülkiyeti <strong>Kapadokya Üniversitesi</strong>'ne ait olacaktır.</li>
+<li><strong>Proje Yapısı:</strong> Teslim edilecek kodların düzenli ve standartlara uygun bir proje yapısı olacaktır. Önerilen yapı:
+/project-root
+├── lib/             # Uygulama kaynak kodları (Flutter)
+├── assets/          # Resim, ikon, fontlar (Flutter)
+├── l10n/            # Çok dilli içerik dosyaları (Flutter)
+├── android/ios/     # Native bağımlılıklar ve konfigürasyonlar
+├── integrations/    # API entegrasyon kodları ve servis tanımları (Flutter içinde veya ayrı modül)
+├── backend/         # Gerekli ise Yönetim Paneli ve minimal backend kodları
+├── tests/           # Test senaryoları (Unit, Widget, Integration, API Entegrasyon testleri)
+├── docs/            # Proje dokümantasyonları
+├── README.md        # Proje kurulum ve temel kullanım bilgisi
+</li>
+<li><strong>Teknik Dokümantasyon:</strong></li>
+<li>Sistem Mimari Diyagramları (Uygulama ve entegre olunan servisler arasındaki ilişkiyi gösteren)</li>
+<li>UML Diyagramları (Uygulama içi modüllerin ilişkileri)</li>
+<li>Gerekli ise Minimal Backend Veritabanı ER Diyagramları</li>
+<li>Kullanılan API endpointlerinin listesi ve kullanım detayları</li>
+<li>Kurulum ve Devreye Alma Kılavuzu (Mobil uygulama derleme, Yönetim Paneli/minimal backend kurulumu)</li>
+<li>Yedekleme ve Geri Dönüş Prosedürleri (Minimal backend/Yönetim Paneli Tüm bileşenler duyarlı (responsive) olmalı, farklı cihazlarda sorunsuz çalışmalıdır.</li>
+<li>Dengeli beyaz alan kullanımı, içeriklerin sıkışık görünmesini önlemelidir.</li>
+<li>Kontrast oranı yeterli olmalı, düşük görüş kabiliyetine sahip kullanıcılar için uygun olmalıdır.</li>
+<li>Tipografi uyumu sağlanmalı, metinler rahat okunabilir olmalıdır.</li>
+<li>Tıklanabilir alanlar yeterli büyüklükte olmalıdır.</li>
+<li>Kullanıcı Dokümantasyonu</li>
+<li>Mobil Uygulama Kullanıcı Kılavuzu</li>
+<li>Yönetim Paneli Kullanıcı Kılavuzu</li>
+<li>Yapılan testlere ait senaryolar ve test sonuç raporları.</li>
+</ul>
+<p></p>
+<h2>PROJE YÖNETİMİ VE ZAMAN ÇİZELGESİ </h2>
+<h2>MADDE 9.</h2>
+<p>Proje yönetimi çevik (Agile) metodolojilere uygun olarak yürütülecektir. Yüklenici, projeye özel bir Proje Yöneticisi atayacaktır. Önerilen zaman çizelgesi aşağıdaki gibidir, ancak yüklenici teklifinde daha detaylı bir zaman planı sunabilir</p>
+<p>9.1. 1. Ay: İş Analizi, Detaylı Gereksinim Belirleme, Kullanıcı Senaryoları, Mimari Planlama (API entegrasyon stratejisi dahil), Kullanılacak Teknolojilerin Onayı.</p>
+<ul>
+<li> 2-3. Ay: Yazılım Geliştirme (Frontend ve API entegrasyonları), Gerekli ise minimal backend/Yönetim Paneli geliştirme.</li>
+<li>4. Ay: Kapsamlı Test Süreçleri (Fonksiyonel, Performans, Güvenlik, API Entegrasyon Testleri, UI/UX), Hata Düzeltme ve Optimizasyon.</li>
+<li>5. Ay: Kullanıcı Kabul Testleri (UAT), Son Hata Düzeltmeleri, Eğitim, Kurulum, Devreye Alma ve Yayına Geçiş.</li>
+</ul>
+<p></p>
+<p><strong>TEST VE KALİTE GÜVENCESİ</strong></p>
+<h2>MADDE 10.</h2>
+<ul>
+<li>Yazılım kalitesini sağlamak amacıyla aşağıdaki test ve kalite güvencesi süreçleri yürütülecektir:</li>
+<li>Birim (Unit), Widget ve Entegrasyon Testleri: Kod düzeyinde otomatik testler geliştirilecektir. Özellikle API entegrasyon katmanı için testler kritik öneme sahiptir.</li>
+<li>API Entegrasyon Testleri: Hazır servislerin API'leri ile veri alışverişinin doğruluğu, performansı ve hata yönetimi detaylı olarak test edilecektir (örn: Postman, Swagger araçları ile).</li>
+<li>Fonksiyonel Testler: Tüm modüller ve özelliklerin, hazır servislerden alınan verilerle birlikte, şartnameye uygun çalıştığı test edilecektir.</li>
+<li>UI/UX Testleri: Uygulamanın farklı cihaz ve ekran boyutlarında kullanıcı arayüzü ve deneyimi test edilecektir.</li>
+<li>Performans Testleri: Uygulamanın yanıt süresi, kaynak kullanımı ve hazır servislerden veri çekme performansı test edilecektir.</li>
+<li>Güvenlik Testleri: OWASP standartlarına uygun güvenlik zafiyet testleri yapılacak ve olası zafiyetler giderilecektir. API tüketimi sırasındaki güvenlik açıklarına dikkat edilecektir.</li>
+<li>Kullanıcı Kabul Testleri (UAT): [Kurum Adı] yetkilileri tarafından belirtilen senaryolara göre kabul testleri yapılacak ve test sonuçları belgelendirilecektir </li>
+<li>CI/CD (Sürekli Entegrasyon/Sürekli Dağıtım): Geliştirme sürecini hızlandırmak ve kaliteyi artırmak için CI/CD altyapısı kurulması teşvik edilir.</li>
+</ul>
+<p></p>
+<p><strong>YÜKLENİCİ YETERLİLİKLERİ</strong></p>
+<h2>MADDE 11.</h2>
+<p>Teklif verecek yüklenici aşağıdaki temel yeterliliklere sahip olmalıdır:</p>
+<ul>
+<li>Flutter ve mevcut kurumsal sistemlerin API'lerini tüketme (RESTful, SOAP vb.) konusunda kanıtlanmış deneyime sahip bir geliştirme ekibi. Gerekliyse kullanılacak minimal backend teknolojisinde (PHP/Node.js) deneyim.</li>
+<li>Benzer ölçekte ve karmaşıklıkta, özellikle API entegrasyonları yoğun olan (tercihen eğitim veya kurumsal alanda) en az iki başarılı proje referansı sunabilmek.</li>
+<li>Mobil güvenlik, performans optimizasyonu ve modern mobil mimariler konularında derin bilgi ve deneyim. Farklı API güvenlik mekanizmaları (anahtar, OAuth vb.) konusunda bilgi sahibi olmak.</li>
+<li>Proje süresince iletişimde kalacak, projenin takibini yapacak proje yöneticisi atama kapasitesi.</li>
+<li>Teslim sonrası destek süreçlerini yönetecek bir destek sorumlusu atama altyapısı. </li>
+<li>Şartnamede belirtilen test ve dokümantasyon süreçlerini yürütecek yeterlilik.</li>
+</ul>
+<p></p>
+<p></p>
+<p></p>
+<p><strong> GARANTİ, BAKIM ve DESTEK</strong></p>
+<h2>MADDE 12.</h2>
+<ul>
+<li>Geliştirilen yazılım, teslim tarihinden itibaren 12 ay boyunca Yüklenici garantisi altında olacaktır. Bu süre zarfında oluşacak yazılımsal hatalar, kritik güvenlik açıkları (hem mobil uygulamada hem de API entegrasyon katmanında) Yüklenici tarafından ücretsiz olarak giderilecektir. Not: Entegre olunan hazır servislerin API'lerindeki değişiklikler veya sorunlar bu garanti kapsamında değildir, ancak Yüklenici bu tür durumlarda sorunun kaynağının tespiti konusunda kuruma destek sağlayacaktır.</li>
+<li>Yüklenici, teslimat sonrası 12 aylık süre boyunca teknik destek hizmeti sunacaktır. (bkz. Madde 7- Teslimatlar). Bu destek, yazılımsal hataların giderilmesi ve sistemin stabilize edilmesini kapsayacaktır. Destek seviyeleri ve yanıt süreleri teklifte detaylandırılacaktır.</li>
+<li>Garanti süresi sonrası bakım ve destek hizmetleri için ayrı bir sözleşme yapılabilir.</li>
+</ul>
+<p><strong>KABUL KRİTERLERİ</strong></p>
+<h2>MADDE 13.</h2>
+<p>Projenin kabulü, aşağıdaki kriterlere göre [Kurum Adı] tarafından yapılacaktır:</p>
+<ul>
+<li>Şartnamede belirtilen tüm kapsamın (modüller, özellikler), hazır servislerden alınan verilere dayanarak eksiksiz olarak çalışması.</li>
+<li>Tüm teknik gereksinimlerin (teknoloji, mimari, performans, güvenlik, API entegrasyonlarının doğruluğu) karşılanması.</li>
+<li>Yapılan Kullanıcı Kabul Testlerinin (UAT) başarıyla tamamlanması.</li>
+<li>Şartnamede belirtilen tüm teslimatların (kaynak kod, dokümantasyon vb.) eksiksiz ve standartlara uygun olarak yapılması.</li>
+<li>Teslim edilen yazılımın kararlı, hatasız ve kullanılabilir durumda olması.</li>
+</ul>
+<p></p>
+<p></p>
+<p></p>
+<h2>KULLANICI GİRİŞ VE KİMLİK DOĞRULAMA SİSTEMİ</h2>
+<p> </p>
+<p>Mobil uygulama, farklı kullanıcı tiplerine özel olarak yapılandırılmış bir kimlik doğrulama sistemi ile hizmet verir. Giriş yöntemleri, kullanıcı türüne göre farklılık göstermekte olup aşağıda ayrıntılı şekilde belirtilmiştir.</p>
+<p></p>
+<p>1. Kayıtlı Kullanıcılar (Giriş Yetkisi Olanlar)</p>
+<p></p>
+<p>2. Kayıt Dışı Kullanıcılar (Ziyaretçi, Aday Öğrenci vb.)</p>
+<p></p>
+<table border="1" cellspacing="0" cellpadding="6">
+<tr><td>Kullanıcı Tipi</td><td>Giriş Yöntemi</td><td>Kullanıcı Adı (KU)</td><td>Parola (PW)</td><td>Açıklama</td></tr>
+<tr><td>Öğrenci</td><td>Öğrenci İşleri Otomasyonu API’si</td><td>T.C. Kimlik Numarası</td><td>Öğrenci İşleri Otomasyonundaki parola</td><td>T.C. Kimlik Numarası ve otomasyon bilgileri ile çevrimiçi doğrulama gerçekleştirilir.</td></tr>
+<tr><td>Mezun</td><td>Mezun Bilgi Sistemi veya Öğrenci İşleri API’si</td><td>T.C. Kimlik Numarası</td><td>Oluşturulur veya SMS ile iletilir</td><td>Mezuniyet bilgilerine dayalı hesap oluşturularak çevrimiçi doğrulama sağlanır.</td></tr>
+<tr><td>Akademik Personel</td><td>Kurumsal e-Posta ve Öğrenci İşleri API’si</td><td>Kurumsal e-Posta</td><td>Öğrenci İşleri Otomasyonundaki parola</td><td>Kurumsal e-posta ve otomasyon sistemi üzerinden çift doğrulama ile giriş yapılır.</td></tr>
+<tr><td>İdari Personel</td><td>Kurumsal e-Posta ile giriş</td><td>Kurumsal e-Posta</td><td>Kullanıcı tarafından belirlenir</td><td>kapadokya.edu.tr uzantılı e-posta adresi ile doğrulama sağlanır.</td></tr>
+</table>
+<table border="1" cellspacing="0" cellpadding="6">
+<tr><td>Kullanıcı Tipi</td><td>Giriş Yöntemi</td><td>Kullanıcı Adı (KU)</td><td>Parola (PW)</td><td>Açıklama</td></tr>
+<tr><td>Aday Öğrenci</td><td>e-Posta doğrulaması</td><td>e-Posta</td><td>Kullanıcı tarafından belirlenir</td><td>e-Posta adresine gönderilen doğrulama kodu ile kullanıcı hesabı oluşturulur.</td></tr>
+<tr><td>Ziyaretçi</td><td>Giriş yapılmaz (açık erişim)</td><td>-</td><td>-</td><td>Üniversiteye dair genel bilgilere, etkinlik ve duyurulara erişim sağlanır.</td></tr>
+</table>
+
+    </body>
+    </html>
+    

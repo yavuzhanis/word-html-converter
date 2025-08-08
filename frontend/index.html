@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Word to HTML Converter | Kapadokya Üniversitesi</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .upload-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    h2 {
+      color: #7f1f27;
+      margin-bottom: 25px;
+    }
+    input[type="file"] {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 100%;
+      font-size: 14px;
+    }
+    button {
+      padding: 12px 24px;
+      background: #7f1f27;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #5f181f;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-box">
+    <h2>Word to HTML Dönüştürücü</h2>
+    <form id="uploadForm">
+      <input type="file" name="file" accept=".docx" required />
+      <button type="submit">Dönüştür ve İndir</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const response = await fetch('http://127.0.0.1:8000/convert-word/', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (response.ok) {
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'converted.html';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      } else {
+        alert("Dönüştürme sırasında hata oluştu.");
+      }
+    });
+  </script>
+</body>
+</html>
